@@ -213,7 +213,7 @@ module.exports = (env, argv) => ({
                 test: /\.js$/,
                 extractComments: false,
                 terserOptions: {
-                    ecma: 5,
+                    ecma: 2020,
                     mangle: true,
                     warnings: false,
                     output: {
@@ -241,7 +241,7 @@ module.exports = (env, argv) => ({
         argv.mode === 'production' &&
             new WorkboxPlugin.GenerateSW({
                 maximumFileSizeToCacheInBytes: 20000000,
-                exclude: [/\.map$/, /^manifest.*\.js$/, /^themes\//],
+                exclude: [/\.map$/, /^manifest.*\.js$/, /^themes\//, /^mkv-engine\//],
                 clientsClaim: true,
                 skipWaiting: false,
                 runtimeCaching: [{
@@ -274,6 +274,7 @@ module.exports = (env, argv) => ({
                 { from: 'assets/screenshots/*.webp', to: 'screenshots/[name][ext]' },
                 { from: '.well-known', to: '.well-known' },
                 { from: 'manifest.json', to: 'manifest.json' },
+                { from: 'assets/mkv-engine', to: 'mkv-engine' },
             ]
         }),
         new MiniCssExtractPlugin({
